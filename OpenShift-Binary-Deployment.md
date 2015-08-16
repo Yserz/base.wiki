@@ -3,9 +3,9 @@
 ### Preperation
 
 ```bash
-rhc app create binary --no-git
-rhc configure-app –-no-auto-deploy -a binary
-rhc configure-app --deployment-type binary -a binary
+(rhc app create base --no-git)
+rhc configure-app –-no-auto-deploy -a base
+rhc configure-app --deployment-type binary -a base
 ```
 
 ### .travis.yml
@@ -35,7 +35,7 @@ after_success:
   - tar -czvf ../webapps/binary.tar.gz ./
   - cd ..
   - gem install rhc
-  - rhc deploy -a binary webapps/binary.tar.gz --no-force-clean-build -l $OPENSHIFT_LOGIN -p $OPENSHIFT_PASSWORD
+  - rhc deploy -a base webapps/binary.tar.gz --no-force-clean-build -l $OPENSHIFT_LOGIN -p $OPENSHIFT_PASSWORD
 ```
 
 ## Auto-scaling
